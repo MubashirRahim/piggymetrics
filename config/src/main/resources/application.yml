@@ -5,11 +5,12 @@ spring:
         native:
           search-locations: classpath:/shared
   profiles:
-     active: native
+    active: native
   security:
     user:
       password: ${CONFIG_SERVICE_PASSWORD}
+  config:
+    import: optional:file:../.env[.properties]
 
 server:
   port: 8888
-
